@@ -1,0 +1,77 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white text-center">
+                    <h3>🎉 Заказ успешно оформлен!</h3>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <h4>Спасибо за ваш заказ!</h4>
+                        <p class="lead">Ваш заказ <strong>№{{ order.user_order_number }}</strong> принят в обработку</p>
+                    </div>
+
+                    <div class="row text-start">
+                        <div class="col-md-6">
+                            <h5>Информация о заказе:</h5>
+                            <p><strong>Номер заказа:</strong> {{ order.user_order_number }}</p>
+                            <p><strong>Дата заказа:</strong> {{ order.created_at|date:"d.m.Y H:i" }}</p>
+                            <p><strong>Статус:</strong>
+                                <span class="badge bg-warning">{{ order.get_status_display }}</span>
+                            </p>
+                            <p><strong>Общая сумма:</strong> {{ order.total_price }} ₽</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Данные доставки:</h5>
+                            <p><strong>Адрес:</strong> {{ order.shipping_address }}</p>
+                            <p><strong>Телефон:</strong> {{ order.phone }}</p>
+                            <p><strong>Email:</strong> {{ order.email }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5>Состав заказа:</h5>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Товар</th>
+                                        <th>Количество</th>
+                                        <th>Цена</th>
+                                        <th>Сумма</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in order.items.all %}
+                                    <tr>
+                                        <td>{{ item.product.name }}</td>
+                                        <td>{{ item.quantity }}</td>
+                                        <td>{{ item.price }} ₽</td>
+                                        <td>{{ item.total_price }} ₽</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr class="table-success">
+                                        <td colspan="3" class="text-end"><strong>Итого:</strong></td>
+                                        <td><strong>{{ order.total_price }} ₽</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <p>Мы свяжемся с вами в ближайшее время для подтверждения заказа.</p>
+                        <div class="d-grid gap-2 d-md-block">
+                            <a href="{% url 'order_history' %}" class="btn btn-primary">Мои заказы</a>
+                            <a href="{% url 'product_list' %}" class="btn btn-outline-secondary">Продолжить покупки</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %} {% block title %}Регистрация - Интернет-магазин{% endblock %} {% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">📝 Регистрация</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Имя пользователя:</label> {{ form.username }} {% if form.username.errors %}
+                            <div class="text-danger">
+                                {% for error in form.username.errors %} {{ error }} {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email:</label> {{ form.email }} {% if form.email.errors %}
+                            <div class="text-danger">
+                                {% for error in form.email.errors %} {{ error }} {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Пароль:</label> {{ form.password1 }} {% if form.password1.errors %}
+                            <div class="text-danger">
+                                {% for error in form.password1.errors %} {{ error }} {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Пароль должен содержать минимум 8 символов, не быть слишком простым.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Подтверждение пароля:</label> {{ form.password2 }} {% if form.password2.errors %}
+                            <div class="text-danger">
+                                {% for error in form.password2.errors %} {{ error }} {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">
+                            Зарегистрироваться
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <p class="mb-0">
+                            Уже есть аккаунт?
+                            <a href="{% url 'login' %}" class="text-decoration-none">Войдите</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

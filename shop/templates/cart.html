@@ -1,0 +1,58 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-4">
+    <h2>🛒 Корзина покупок</h2>
+
+    {% if cart.items.all %}
+    <div class="row">
+        <div class="col-md-8">
+            {% for item in cart.items.all %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="card-title">{{ item.product.name }}</h5>
+                            <p class="card-text text-muted">{{ item.product.description|truncatewords:10 }}</p>
+                            <p class="card-text"><strong>Цена за шт.: {{ item.product.price }} ₽</strong></p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <p class="h5">{{ item.total_price }} ₽</p>
+                            <div class="btn-group">
+                                <form method="post" action="{% url 'update_cart_item' item.id %}" class="d-inline">
+                                    {% csrf_token %}
+                                    <div class="input-group input-group-sm">
+                                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control" style="width: 80px;">
+                                        <button type="submit" class="btn btn-outline-primary">Обновить</button>
+                                    </div>
+                                </form>
+                                <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-outline-danger btn-sm ms-2">Удалить</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Итого</h5>
+                </div>
+                <div class="card-body">
+                    <p class="h4 text-primary">{{ total_price }} ₽</p>
+                    <p class="text-muted">Товаров: {{ cart.items.count }}</p>
+                    <a href="{% url 'checkout' %}" class="btn btn-success w-100">Оформить заказ</a>
+                    <a href="{% url 'product_list' %}" class="btn btn-outline-primary w-100 mt-2">Продолжить покупки</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <h4 class="text-muted">Ваша корзина пуста</h4>
+        <p class="text-muted">Добавьте товары из каталога</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary">Перейти к покупкам</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
