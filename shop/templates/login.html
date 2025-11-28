@@ -1,0 +1,34 @@
+{% extends 'base.html' %} {% block content %}
+<div style="max-width: 400px; margin: 50px auto; padding: 20px;">
+    <h2>Вход в магазин</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 15px;">
+            <label>Имя пользователя:</label> {{ form.username }}
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Пароль:</label> {{ form.password }}
+        </div>
+
+        {% if form.errors %}
+        <div style="color: red; margin-bottom: 15px;">
+            Неверное имя пользователя или пароль
+        </div>
+        {% endif %}
+
+        <button type="submit" style="width: 100%; padding: 10px; background: #007bff; color: white; border: none;">
+            Войти
+        </button>
+    </form>
+
+    <p style="margin-top: 20px; text-align: center;">
+        <a href="{% url 'password_reset' %}" style="display: block; margin-bottom: 10px;">
+        🔐 Забыли пароль?
+    </a> Нет аккаунта?
+        <a href="{% url 'register' %}">Зарегистрируйтесь</a>
+    </p>
+</div>
+{% endblock %}

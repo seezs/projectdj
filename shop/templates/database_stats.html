@@ -1,0 +1,105 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-4">
+    <h2>📊 Статистика базы данных</h2>
+    {% if general_stats %}
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body text-center">
+                    <h4>{{ general_stats.0 }}</h4>
+                    <p>Пользователи</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body text-center">
+                    <h4>{{ general_stats.1 }}</h4>
+                    <p>Товары</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body text-center">
+                    <h4>{{ general_stats.2 }}</h4>
+                    <p>Заказы</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body text-center">
+                    <h4>{{ general_stats.3 }}</h4>
+                    <p>Действия</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %} {% if popular_products.success %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>🔥 Популярные товары</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Цена</th>
+                            <th>Просмотров</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in popular_products.results %}
+                        <tr>
+                            <td>{{ product.1 }}</td>
+                            <td>{{ product.2 }} ₽</td>
+                            <td>{{ product.3 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %} {% if user_actions.success %}
+    <div class="card">
+        <div class="card-header">
+            <h5>📝 Ваши последние действия</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Действие</th>
+                            <th>Детали</th>
+                            <th>Товар</th>
+                            <th>Время</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for action in user_actions.results %}
+                        <tr>
+                            <td>
+                                {% if action.0 == 'view_product' %}
+                                <span class="badge bg-info">Просмотр</span> {% elif action.0 == 'add_to_cart' %}
+                                <span class="badge bg-success">В корзину</span> {% elif action.0 == 'create_order' %}
+                                <span class="badge bg-warning">Заказ</span> {% else %}
+                                <span class="badge bg-secondary">{{ action.0 }}</span> {% endif %}
+                            </td>
+                            <td>{{ action.1 }}</td>
+                            <td>{{ action.3 }}</td>
+                            <td>{{ action.2 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

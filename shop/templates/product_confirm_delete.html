@@ -1,0 +1,32 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="card-title mb-0">🗑️ Удаление товара</h3>
+                </div>
+                <div class="card-body text-center">
+                    <h4>Вы уверены, что хотите удалить товар?</h4>
+                    <p class="lead"><strong>"{{ product.name }}"</strong></p>
+                    <p class="text-muted">Это действие нельзя отменить</p>
+
+                    <div class="mt-4">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="d-grid gap-2 d-md-block">
+                                <button type="submit" class="btn btn-danger me-md-2">
+                                    Да, удалить
+                                </button>
+                                <a href="{% url 'product_manage' %}" class="btn btn-secondary">
+                                    Отмена
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
